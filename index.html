@@ -260,6 +260,31 @@ footer .fl{display:flex;gap:28px}
  .final h2{font-size:44px}
  footer .w{flex-direction:column;text-align:center}
 }
+
+/* above the fold fit */
+.hero{padding:44px 0 0}
+.proof1{margin-bottom:20px}
+.hero h1{font-size:clamp(50px,5.6vw,76px)}
+.hero .sub{font-size:18.5px;margin:18px auto 22px}
+.hero .vps{margin-bottom:24px}
+.stage{margin-top:48px}
+@media (max-height:720px) and (min-width:901px){
+ .hero{padding:26px 0 0}
+ .hero h1{font-size:clamp(46px,5vw,62px)}
+ .hero .sub{font-size:17px;margin:14px auto 16px}
+ .hero .vps{margin-bottom:18px}
+ .stage{margin-top:36px}
+}
+@media (max-width:900px){
+ .hero{padding:26px 0 0}
+ .hero .w{display:flex;flex-direction:column;align-items:center}
+ .proof1{margin-bottom:16px}
+ .hero h1{font-size:40px}
+ .hero .sub{font-size:16px;margin:14px auto 18px}
+ .hero .ctas{order:1;width:100%;flex-wrap:nowrap;gap:8px}.hero .ctas .btn{width:auto;flex:1;padding:14px 10px;font-size:14.5px}
+ .hero .fud{order:2}.hero .vps{order:3;margin:22px 0 0}
+}
+@media (max-width:900px){.hero .ctas{flex-wrap:wrap!important;gap:10px!important}.hero .ctas .btn{flex:1 1 100%!important;padding:13px 18px!important;font-size:15px!important}}
 </style>
 </head>
 <body>
