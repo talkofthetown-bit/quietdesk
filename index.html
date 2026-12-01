@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quietdesk | Deep work for remote teams</title>
+<meta name="description" content="Quietdesk protects focus hours, batches notifications and groups meetings, so your remote team gets 4 hours of deep work back every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F8F6;--ink:#1B2330;--mut:#667085;--line:#E4E6EA;--blue:#4A6FA5;--blue2:#3A5A8C;--sky:#E6EDF6;--sky2:#F1F5FA;--focus:#C9D8EE;--meet:#E9E7E2;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em;margin:0;line-height:1.05}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--blue)}
+a{color:inherit;text-decoration:none}
+.w{max-width:1160px;margin:0 auto;padding:0 32px}
+section{padding:120px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;font:600 15.5px 'Plus Jakarta Sans';padding:15px 26px;border-radius:999px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--blue2);transform:translateY(-1px)}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn.line{background:transparent;color:var(--ink);border:1px solid #C9CDD4}
+.btn.line:hover{background:#fff}
+.btn .play{width:20px;height:20px;border-radius:50%;background:var(--sky);display:grid;place-items:center}
+.btn .play::after{content:"";border-left:7px solid var(--blue);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-left:2px}
+.eyebrow{display:inline-block;font:600 13px 'Plus Jakarta Sans';color:var(--blue);margin-bottom:18px;letter-spacing:.02em}
+h2{font-size:60px}
+.lead{font-size:19px;color:var(--mut);max-width:620px;margin:22px 0 0}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.center .ctas{justify-content:center}
+.fud{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font:500 14px 'Plus Jakarta Sans';color:var(--mut)}
+.center .fud{justify-content:center}
+.fud span{display:inline-flex;align-items:center;gap:8px}
+.fud span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.cta-row{margin-top:48px}
+.av{display:flex}.av b{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);margin-left:-9px;display:block}
+.av b:first-child{margin-left:0}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(248,248,246,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:400 26px 'Instrument Serif'}
+.logo i{width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);position:relative;display:block}
+.logo i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--blue)}
+.links{display:flex;gap:34px;font:500 15px 'Plus Jakarta Sans';color:var(--mut)}
+.links a:hover{color:var(--ink)}
+.navr{display:flex;align-items:center;gap:22px;font:500 15px 'Plus Jakarta Sans'}
+
+/* hero */
+.hero{padding:88px 0 0;text-align:center;overflow:hidden}
+.proof1{display:inline-flex;align-items:center;gap:12px;font:500 14px 'Plus Jakarta Sans';color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 7px;margin-bottom:30px}
+.stars{color:#D4A43A;letter-spacing:1.5px;font-size:13px}
+.hero h1{font-size:88px;max-width:960px;margin:0 auto}
+.hero .sub{font-size:20px;color:var(--mut);max-width:640px;margin:26px auto 36px}
+.hero .vps{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 36px;padding:0;list-style:none}
+.hero .vps li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font:500 14.5px 'Plus Jakarta Sans'}
+
+.stage{position:relative;margin-top:72px;padding:0 0 0}
+.stage::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:60px;width:1400px;height:700px;background:radial-gradient(ellipse at center,#DCE6F3 0%,transparent 65%);z-index:0}
+.app{position:relative;z-index:1;max-width:1040px;margin:0 auto;background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -10px 60px -20px rgba(27,35,48,.18);overflow:hidden;text-align:left;display:grid;grid-template-columns:200px 1fr}
+.side{border-right:1px solid var(--line);padding:20px 16px;background:#FBFBFA;font-size:13.5px}
+.side .ws{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:20px}
+.side .ws i{width:22px;height:22px;border-radius:6px;background:var(--ink);display:block}
+.side .lab{font:600 11px 'Plus Jakarta Sans';letter-spacing:.08em;text-transform:uppercase;color:#98A2B3;margin:16px 0 8px}
+.side .it{padding:7px 9px;border-radius:7px;color:var(--mut);display:flex;justify-content:space-between}
+.side .it.on{background:var(--sky);color:var(--ink);font-weight:600}
+.side .mem{display:flex;align-items:center;gap:8px;padding:5px 9px;color:var(--ink)}
+.side .mem b{width:20px;height:20px;border-radius:50%;display:block;flex:none}
+.side .mem span{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.main{padding:20px 22px 0}
+.main .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.main .top b{font:400 24px 'Instrument Serif'}
+.main .top span{font:600 12.5px 'Plus Jakarta Sans';color:var(--blue);background:var(--sky2);padding:5px 11px;border-radius:999px}
+.cal{display:grid;grid-template-columns:44px repeat(5,1fr);gap:0 8px;font-size:11.5px}
+.cal .h{font:600 12px 'Plus Jakarta Sans';color:var(--mut);padding-bottom:8px;text-align:center}
+.cal .hr{grid-column:1;color:#98A2B3;font-size:11px;height:38px;padding-top:2px}
+.col{position:relative;grid-row:2 / span 8;background:repeating-linear-gradient(180deg,transparent 0 37px,#F0F1F3 37px 38px)}
+.blk{position:absolute;left:0;right:0;border-radius:8px;padding:6px 8px;font:600 11.5px/1.3 'Plus Jakarta Sans'}
+.blk small{display:block;font-weight:500;opacity:.75}
+.blk.f{background:var(--focus);color:#24406B;border-left:3px solid var(--blue)}
+.blk.m{background:var(--meet);color:#5B5850;border-left:3px solid #B3AEA3}
+.fl1{position:absolute;z-index:2;left:calc(50% - 650px);top:230px;width:250px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-align:left;box-shadow:0 20px 40px -18px rgba(27,35,48,.3);font-size:13.5px;line-height:1.45}
+.fl1 small{display:block;font:600 11.5px 'Plus Jakarta Sans';letter-spacing:.06em;text-transform:uppercase;color:#98A2B3;margin-bottom:6px}
+.fl1 b{font:400 30px/1 'Instrument Serif';display:block;margin-bottom:4px}
+.fl2{left:auto;right:calc(50% - 610px);top:300px}
+.fl2 .up{color:#3C8D5B;font-weight:600}
+
+/* logos */
+.logos{padding:46px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.logos p{text-align:center;font:500 14px 'Plus Jakarta Sans';color:var(--mut);margin:0 0 24px}
+.lrow{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 56px;font:600 21px 'Plus Jakarta Sans';color:#A3AAB5;letter-spacing:-.02em}
+.lrow span:nth-child(2),.lrow span:nth-child(5){font-family:'Instrument Serif';font-weight:400;font-size:26px}
+.lrow span:nth-child(4){letter-spacing:.16em;font-size:16px;font-weight:700}
+
+/* pain */
+.pain .grid2{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.pain p{color:var(--mut);font-size:18px}
+.day{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px}
+.day .lb{display:flex;justify-content:space-between;font:600 13px 'Plus Jakarta Sans';color:var(--mut);margin-bottom:12px}
+.strip{display:flex;height:46px;border-radius:10px;overflow:hidden;gap:2px;background:#fff}
+.strip i{display:block;height:100%}
+.strip .w1{background:var(--focus)}.strip .x{background:#F3C9BF}.strip .mm{background:var(--meet)}
+.ticks{display:flex;justify-content:space-between;font-size:11.5px;color:#98A2B3;margin-top:8px}
+.log{margin-top:24px;border-top:1px solid var(--line)}
+.log div{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:11px 0;border-bottom:1px solid #F0F1F3;font-size:14.5px}
+.log div:last-child{border-bottom:0}
+.log span{color:#98A2B3;font-size:13px}
+.log em{font-style:normal;font-size:12.5px;color:#B5532F;font-weight:600}
+.long{margin-top:20px;display:flex;justify-content:space-between;align-items:center;background:#FBF3F1;border-radius:12px;padding:14px 18px;font-size:14.5px}
+.long b{font:400 30px 'Instrument Serif';color:#B5532F}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:80px}
+.trio div{border-top:1px solid var(--ink);padding-top:22px}
+.trio b{display:block;font:400 60px/1 'Instrument Serif'}
+.trio span{display:block;margin-top:10px;color:var(--mut);font-size:15.5px;max-width:280px}
+
+/* testimonials */
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px;text-align:left}
+.tm{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column}
+.tm.ft{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tm h3{font-size:30px;line-height:1.12;margin:14px 0 14px}
+.tm.ft h3 em{color:#A9C2E6}
+.tm p{margin:0 0 28px;color:var(--mut);font-size:16px;flex:1}
+.tm.ft p{color:#B9C2CF}
+.who{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.4}
+.who i{width:44px;height:44px;border-radius:50%;flex:none;display:block}
+.who b{display:block;font-weight:600;font-size:15px}
+.who span{color:var(--mut)}.tm.ft .who span{color:#98A2B3}
+
+/* value props */
+.vp{display:grid;grid-template-columns:1.05fr 1fr;gap:88px;align-items:center;margin-top:120px}
+.vp:first-of-type{margin-top:80px}
+.vp.flip .vis{order:2}
+.vp h3{font-size:50px;margin-bottom:20px}
+.vp p{color:var(--mut);font-size:18px;margin:0 0 24px}
+.chk{list-style:none;padding:0;margin:0 0 34px;display:grid;gap:10px}
+.chk li{display:flex;gap:12px;align-items:center;font:500 15.5px 'Plus Jakarta Sans'}
+.chk li::before{content:"";width:20px;height:20px;flex:none;border-radius:50%;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A6FA5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.vis{background:linear-gradient(160deg,var(--sky2),var(--sky));border-radius:24px;padding:40px;min-height:380px;display:flex;flex-direction:column;justify-content:center}
+.card{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px -14px rgba(27,35,48,.25);font-size:14.5px}
+.card+.card{margin-top:12px}
+.card small{display:block;color:var(--mut);font-size:12.5px}
+.stack .card:nth-child(-n+2) small{color:transparent}
+.rowc{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.toggle{width:40px;height:23px;border-radius:999px;background:var(--blue);position:relative;flex:none}
+.toggle::after{content:"";position:absolute;right:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff}
+.toggle.off{background:#D0D5DD}.toggle.off::after{right:auto;left:3px}
+.stack{position:relative;height:120px}
+.stack .card{position:absolute;left:0;right:0}
+.stack .card:nth-child(1){top:0;transform:scale(.9);opacity:.55;color:transparent}
+.stack .card:nth-child(2){top:14px;transform:scale(.95);opacity:.8;color:transparent}
+.stack .card:nth-child(3){top:30px}
+.badge{display:inline-block;background:var(--ink);color:#fff;font:600 12px 'Plus Jakarta Sans';border-radius:999px;padding:4px 10px}
+.deliver{margin-top:24px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:16px 18px;font-size:14.5px;box-shadow:0 10px 30px -14px rgba(27,35,48,.25)}
+.deliver b{font:400 26px 'Instrument Serif'}
+.bars2 .lb{font:600 12.5px 'Plus Jakarta Sans';color:var(--mut);margin:0 0 8px;display:flex;justify-content:space-between}
+.bars2 .strip{height:40px;margin-bottom:26px}
+.bars2 .gain{background:#fff;border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font-size:14.5px;box-shadow:0 10px 30px -14px rgba(27,35,48,.25)}
+.bars2 .gain b{font:400 30px 'Instrument Serif';color:var(--blue)}
+
+/* stats */
+.stats{background:var(--ink);color:#fff;padding:96px 0}
+.stats .w{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.stats .w>div{border-top:1px solid rgba(255,255,255,.2);padding-top:24px}
+.stats b{display:block;font:400 68px/1 'Instrument Serif'}
+.stats span{display:block;margin-top:12px;color:#A7B0BE;font-size:15px}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px;text-align:left}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px}
+.step .n{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font:400 22px 'Instrument Serif';margin-bottom:28px}
+.step h3{font-size:32px;margin-bottom:10px}
+.step p{margin:0;color:var(--mut);font-size:16px}
+.step .t{display:inline-block;margin-top:20px;font:600 13px 'Plus Jakarta Sans';color:var(--blue)}
+
+/* diff */
+.diff{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 40px;margin-top:72px;text-align:left}
+.d svg{width:26px;height:26px;stroke:var(--blue);margin-bottom:16px}
+.d h3{font-size:28px;margin-bottom:8px}
+.d p{margin:0;color:var(--mut);font-size:16px}
+
+/* pricing */
+.pricing{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:920px;margin:64px auto 0;text-align:left}
+.tier{border:1px solid var(--line);border-radius:22px;padding:38px;background:var(--bg)}
+.tier.pro{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tier b.nm{font:600 15px 'Plus Jakarta Sans'}
+.price{font:400 66px/1 'Instrument Serif';margin:14px 0 6px}
+.price small{font:500 16px 'Plus Jakarta Sans';color:var(--mut)}
+.tier.pro .price small{color:#98A2B3}
+.tier .ds{color:var(--mut);font-size:15px}.tier.pro .ds{color:#A7B0BE}
+.tier ul{list-style:none;padding:0;margin:26px 0 32px;display:grid;gap:10px}
+.tier li{display:flex;gap:10px;font:500 15px 'Plus Jakarta Sans'}
+.tier li::before{content:"✓";color:var(--blue);font-weight:700}
+.tier.pro li::before{color:#A9C2E6}
+.tier .btn{width:100%}
+.tier.pro .btn{background:#fff;color:var(--ink)}
+.promise{max-width:920px;margin:22px auto 0;display:flex;gap:22px;align-items:center;text-align:left;background:var(--sky2);border-radius:22px;padding:28px 34px}
+.promise .seal{flex:none;width:72px;height:72px;border-radius:50%;border:1px solid var(--blue);display:grid;place-items:center;font:400 italic 15px/1.1 'Instrument Serif';color:var(--blue);text-align:center}
+.promise h3{font-size:28px;margin-bottom:4px}
+.promise p{margin:0;color:var(--mut);font-size:15.5px}
+
+/* faq */
+.faq{max-width:800px;margin:56px auto 0;text-align:left}
+details{border-bottom:1px solid var(--line);padding:24px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;font:400 26px 'Instrument Serif'}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 28px/1 'Plus Jakarta Sans';color:var(--blue);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:10px 0 0;color:var(--mut);font-size:16.5px}
+
+/* final */
+.final{padding:0 0 120px}
+.final .box{border-radius:28px;padding:100px 40px;text-align:center;background:linear-gradient(160deg,#EAF0F8,#D9E4F2);position:relative;overflow:hidden}
+.final h2{font-size:72px;max-width:820px;margin:0 auto}
+.final p{font-size:19px;color:var(--mut);max-width:540px;margin:22px auto 36px}
+footer{padding:44px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--mut)}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .fl{display:flex;gap:28px}
+
+@media (max-width:1180px){.fl1{display:none}}
+@media (max-width:900px){
+ .w{padding:0 22px}
+ section{padding:80px 0}
+ .links,.navr .si{display:none}
+ nav .w{height:64px}
+ .hero{padding:52px 0 0}
+ .hero h1{font-size:50px}
+ .hero .sub{font-size:17px}
+ .proof1{font-size:12.5px}
+ h2{font-size:40px}
+ .lead{font-size:17px}
+ .ctas .btn{width:100%}
+ .stage{margin-top:52px}
+ .app{grid-template-columns:1fr;margin:0 14px}
+ .side{display:none}
+ .main{padding:16px 12px 0}
+ .main .top b{font-size:20px}
+ .cal{grid-template-columns:30px repeat(5,1fr);gap:0 4px}
+ .cal .hr{grid-column:1;font-size:9.5px}
+ .blk{padding:4px 5px;font-size:9.5px}.blk small{display:none}
+ .lrow{gap:12px 30px;font-size:17px}
+ .pain .grid2,.vp{grid-template-columns:1fr;gap:44px}
+ .day{padding:20px}
+ .trio,.wall,.steps,.diff,.tiers{grid-template-columns:1fr}
+ .trio{margin-top:56px}
+ .trio b{font-size:48px}
+ .vp{margin-top:80px}
+ .vp .vis,.vp.flip .vis{order:-1}
+ .vp h3{font-size:38px}
+ .vis{padding:22px;min-height:0}
+ .stats .w{grid-template-columns:1fr 1fr;gap:36px 20px}
+ .stats b{font-size:50px}
+ .diff{gap:36px}
+ .tier{padding:28px}
+ .promise{flex-direction:column;align-items:flex-start;padding:26px}
+ summary{font-size:22px}
+ .final .box{padding:64px 22px}
+ .final h2{font-size:44px}
+ footer .w{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="w">
+ <a class="logo" href="#"><i></i>Quietdesk</a>
+ <div class="links"><a href="#product">Product</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+ <div class="navr"><a class="si" href="#">Log in</a><a class="btn sm" href="#pricing">Get started free</a></div>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero"><div class="w">
+ <div class="proof1"><span class="av"><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23C9D8EE%22/%3E%3Cpath%20d%3D%22M27%2052c-2-22%207-35%2023-35s25%2013%2023%2035c-2%208-4%2014-6%2018h-34c-2-4-4-10-6-18z%22%20fill%3D%22%233A2A1C%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%231B2330%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23E0AC85%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23E0AC85%22/%3E%3C/svg%3E') center/cover"></b><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%234A6FA5%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%23E6EDF6%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%236B4226%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%236B4226%22/%3E%3Cpath%20d%3D%22M30%2036c0-12%208-19%2020-19s20%207%2020%2019c-3-6-9-9-20-9s-17%203-20%209z%22%20fill%3D%22%231A1210%22/%3E%3C/svg%3E') center/cover"></b><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23E6EDF6%22/%3E%3Cpath%20d%3D%22M26%2060c-4-28%208-44%2024-44s28%2016%2024%2044c-3%2012-10%2022-24%2022s-21-10-24-22z%22%20fill%3D%22%231A1210%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%231B2330%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%238D5A3B%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%238D5A3B%22/%3E%3C/svg%3E') center/cover"></b></span><span class="stars">★★★★★</span>Used by 3,400+ remote teams</div>
+ <h1>Give your team <em>4 hours of deep work</em> back, every single day.</h1>
+ <p class="sub">Endless pings and back-to-back calls are quietly eating your team's best work. Quietdesk protects focus time, holds non-urgent notifications and groups meetings together, automatically.</p>
+ <ul class="vps"><li>Focus hours protected on every calendar</li><li>Notifications batched, not buried</li><li>Meetings grouped into one block</li></ul>
+ <div class="ctas"><a class="btn" href="#pricing">Get started free</a><a class="btn line" href="#product"><span class="play"></span>Watch the 2-minute demo</a></div>
+ <div class="fud"><span>Free for teams up to 5</span><span>Works with Slack and Google Calendar</span><span>Set up in 3 minutes</span></div>
+</div>
+<div class="stage">
+ <div class="fl1"><small>Held until 2:00pm</small><b>47 notifications</b>None of them were urgent. Your team stayed in flow all morning.</div>
+ <div class="fl1 fl2"><small>Team focus this week</small><b>21.5 hrs</b>per person <span class="up">↑ 9.5 hrs</span> since joining</div>
+ <div class="app">
+  <div class="side">
+   <div class="ws"><i></i>Northlight</div>
+   <div class="it on">This week <span>›</span></div><div class="it">Focus reports</div><div class="it">Notification rules</div><div class="it">Settings</div>
+   <div class="lab">Product team</div>
+   <div class="mem"><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23C9D8EE%22/%3E%3Cpath%20d%3D%22M27%2052c-2-22%207-35%2023-35s25%2013%2023%2035c-2%208-4%2014-6%2018h-34c-2-4-4-10-6-18z%22%20fill%3D%22%233A2A1C%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%231B2330%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23E0AC85%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23E0AC85%22/%3E%3C/svg%3E') center/cover"></b>Elena<span></span></div>
+   <div class="mem"><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23E9E7E2%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%234A6FA5%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23C68B5E%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23C68B5E%22/%3E%3Cpath%20d%3D%22M30%2036c0-12%208-19%2020-19s20%207%2020%2019c-3-6-9-9-20-9s-17%203-20%209z%22%20fill%3D%22%231A1210%22/%3E%3C/svg%3E') center/cover"></b>Tomás<span></span></div>
+   <div class="mem"><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23E6EDF6%22/%3E%3Cpath%20d%3D%22M26%2060c-4-28%208-44%2024-44s28%2016%2024%2044c-3%2012-10%2022-24%2022s-21-10-24-22z%22%20fill%3D%22%231A1210%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%231B2330%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%238D5A3B%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%238D5A3B%22/%3E%3C/svg%3E') center/cover"></b>Zara<span></span></div>
+   <div class="mem"><b style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23C9D8EE%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%23667085%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23F3D2B3%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23F3D2B3%22/%3E%3Cg%20fill%3D%22%232B1D14%22%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2230%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2223%22%20r%3D%2210%22/%3E%3Ccircle%20cx%3D%2259%22%20cy%3D%2226%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2236%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2240%22%20r%3D%226%22/%3E%3C/g%3E%3C/svg%3E') center/cover"></b>Kenji</div>
+  </div>
+  <div class="main">
+   <div class="top"><b>Product team · week 24</b><span>4 focus blocks protected today</span></div>
+   <div class="cal">
+    <div></div><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div><div class="h">Fri</div>
+    <div class="hr">9am</div>
+    <div class="col" style="grid-column:2"><div class="blk f" style="top:4px;height:144px">Focus time<small>Notifications held</small></div><div class="blk m" style="top:194px;height:72px">Team standup<small>Grouped</small></div></div>
+    <div class="col" style="grid-column:3"><div class="blk f" style="top:4px;height:144px">Focus time<small>Notifications held</small></div><div class="blk m" style="top:194px;height:34px">1:1 with Sam</div><div class="blk m" style="top:232px;height:34px">Design review</div></div>
+    <div class="col" style="grid-column:4"><div class="blk f" style="top:4px;height:262px">No-meeting Wednesday<small>Deep work all day</small></div></div>
+    <div class="col" style="grid-column:5"><div class="blk f" style="top:4px;height:144px">Focus time<small>Notifications held</small></div><div class="blk m" style="top:194px;height:72px">Sprint planning<small>Grouped</small></div></div>
+    <div class="col" style="grid-column:6"><div class="blk f" style="top:4px;height:106px">Focus time<small>Notifications held</small></div><div class="blk m" style="top:194px;height:34px">Demo day</div></div>
+    <div class="hr">10am</div><div class="hr">11am</div><div class="hr">12pm</div><div class="hr">1pm</div><div class="hr">2pm</div><div class="hr">3pm</div><div class="hr">4pm</div>
+   </div>
+  </div>
+ </div>
+</div></header>
+
+<!-- LOGOS -->
+<div class="logos"><div class="w">
+ <p>Remote teams at 3,400+ companies do their best work with Quietdesk</p>
+ <div class="lrow"><span>Northlight</span><span>Halcyon</span><span>Driftwood</span><span>ATLAS</span><span>Fernhill</span><span>Brightline</span></div>
+</div></div>
+
+<!-- PAIN -->
+<section class="pain"><div class="w">
+ <div class="grid2">
+  <div>
+   <span class="eyebrow">The old way</span>
+   <h2>Your team is busy all day and <em>still</em> can't get anything done.</h2>
+   <p style="margin-top:24px">A Slack ping at 9:02. A "quick call?" at 9:15. A meeting at 10 that could have been a message. By lunchtime your best engineer has written twelve lines of code and answered forty messages.</p>
+   <p>Remote work was meant to give people more time to focus. Instead, every tool is fighting for their attention, and the real work gets pushed to evenings and weekends.</p>
+  </div>
+  <div class="day">
+   <div class="lb"><span>A typical Tuesday, before Quietdesk</span><span>9am to 5pm</span></div>
+   <div class="strip"><i class="w1" style="flex:3"></i><i class="x" style="flex:1"></i><i class="w1" style="flex:2"></i><i class="mm" style="flex:4"></i><i class="x" style="flex:1"></i><i class="w1" style="flex:2"></i><i class="x" style="flex:1"></i><i class="mm" style="flex:3"></i><i class="w1" style="flex:1"></i><i class="x" style="flex:1"></i><i class="mm" style="flex:4"></i><i class="w1" style="flex:2"></i><i class="x" style="flex:1"></i><i class="mm" style="flex:3"></i><i class="w1" style="flex:2"></i></div>
+   <div class="ticks"><span>9am</span><span>11am</span><span>1pm</span><span>3pm</span><span>5pm</span></div>
+   <div class="log">
+    <div><span>9:02</span>Slack: "hey, got a sec?"<em>Interrupted</em></div>
+    <div><span>9:15</span>"Quick call?" turns into 25 minutes<em>Interrupted</em></div>
+    <div><span>10:00</span>Status meeting with 11 people<em>Meeting</em></div>
+    <div><span>11:40</span>14 unread in #general<em>Interrupted</em></div>
+   </div>
+   <div class="long"><span>Longest uninterrupted stretch</span><b>18 minutes</b></div>
+  </div>
+ </div>
+ <div class="trio">
+  <div><b>23 min</b><span>to fully refocus after a single interruption</span></div>
+  <div><b>1.4 hrs</b><span>of real deep work in the average remote workday</span></div>
+  <div><b>62%</b><span>of remote workers say meetings break up their best hours</span></div>
+ </div>
+</div></section>
+
+<!-- TESTIMONIALS -->
+<section class="center" style="padding-top:0"><div class="w">
+ <span class="eyebrow">What teams say</span>
+ <h2>Calmer days, <em>better</em> work</h2>
+ <div class="wall">
+  <div class="hr"><span class="stars">★★★★★</span><h3>"Our sprint velocity went up 31% in six weeks."</h3><p>We didn't hire anyone or change our process. We just stopped interrupting each other all morning.</p><div class="who"><i style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23C9D8EE%22/%3E%3Cpath%20d%3D%22M27%2052c-2-22%207-35%2023-35s25%2013%2023%2035c-2%208-4%2014-6%2018h-34c-2-4-4-10-6-18z%22%20fill%3D%22%233A2A1C%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%231B2330%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23E0AC85%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23E0AC85%22/%3E%3C/svg%3E') center/cover"></i><div><b>Elena Vasquez</b><span>Engineering Lead, Northlight</span></div></div></div>
+  <div class="tm ft"><span class="stars">★★★★★</span><h3>"I finish my day at 5pm again. <em>Actually</em> finish it."</h3><p>Before Quietdesk I did my real work after dinner. Now my mornings are protected and my evenings are mine.</p><div class="who"><i style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%234A6FA5%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%23E6EDF6%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%236B4226%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%236B4226%22/%3E%3Cpath%20d%3D%22M30%2036c0-12%208-19%2020-19s20%207%2020%2019c-3-6-9-9-20-9s-17%203-20%209z%22%20fill%3D%22%231A1210%22/%3E%3C/svg%3E') center/cover"></i><div><b>Daniel Osei</b><span>Senior Designer, Halcyon</span></div></div></div>
+  <div class="hr"><span class="stars">★★★★★</span><h3>"Nobody misses anything that matters."</h3><p>Urgent messages still come straight through. Everything else waits until 2pm, and honestly, it's all still there.</p><div class="who"><i style="background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23E6EDF6%22/%3E%3Cpath%20d%3D%22M18%20100c2-18%2015-27%2032-27s30%209%2032%2027z%22%20fill%3D%22%234A6FA5%22/%3E%3Crect%20x%3D%2243%22%20y%3D%2256%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%226%22%20fill%3D%22%23F1C9A5%22/%3E%3Cellipse%20cx%3D%2250%22%20cy%3D%2244%22%20rx%3D%2217%22%20ry%3D%2220%22%20fill%3D%22%23F1C9A5%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2216%22%20r%3D%228%22%20fill%3D%22%231A1210%22/%3E%3Cpath%20d%3D%22M30%2038c0-13%208-20%2020-20s20%207%2020%2020c-4-7-10-10-20-10s-16%203-20%2010z%22%20fill%3D%22%231A1210%22/%3E%3C/svg%3E') center/cover"></i><div><b>Mei Lin</b><span>Head of Operations, Fernhill</span></div></div></div>
+ </div>
+ <div class="cta-row"><a class="btn" href="#pricing">Get started free</a></div>
+</div></section>
+
+<!-- VALUE PROPS -->
+<section id="product" style="padding-top:0"><div class="w">
+ <div class="center"><span class="eyebrow">The new way</span><h2>Deep work, protected <em>by default</em></h2><p class="lead">Quietdesk sits quietly between your team and their tools, and makes focus the easy choice instead of the hard one.</p></div>
+
+ <div class="vp">
+  <div class="vis">
+   <div class="card rowc"><div><b>Morning focus block</b><small>9:00am to 12:30pm · every weekday</small></div><span class="toggle"></span></div>
+   <div class="card rowc"><div><b>No-meeting Wednesdays</b><small>Whole team · meetings auto-declined</small></div><span class="toggle"></span></div>
+   <div class="card rowc"><div><b>Status shown in Slack</b><small>"In focus until 12:30, back soon"</small></div><span class="toggle"></span></div>
+   <div class="card rowc"><div><b>Allow urgent from manager</b><small>Breaks through focus if marked urgent</small></div><span class="toggle off"></span></div>
+  </div>
+  <div>
+   <span class="eyebrow">Protect focus time</span>
+   <h3>Your team's best hours, <em>guarded.</em></h3>
+   <p>Set focus blocks once for the whole team. Quietdesk adds them to every calendar, sets everyone's Slack status and politely declines meetings that try to land on top of them.</p>
+   <ul class="chk"><li>Team-wide focus schedules</li><li>Automatic Slack status</li><li>Meetings declined politely for you</li></ul>
+   <a class="btn" href="#pricing">Protect your team's mornings</a>
+  </div>
+ </div>
+
+ <div class="vp flip">
+  <div class="vis">
+   <div class="stack">
+    <div class="card"><b>#general</b><small>12 new messages</small></div>
+    <div class="card"><b>#design-feedback</b><small>8 new messages</small></div>
+    <div class="card rowc"><div><b>27 notifications held</b><small>From Slack, email and Linear</small></div><span class="badge">Not urgent</span></div>
+   </div>
+   <div class="deliver"><span style="flex:1">Delivered together at</span><b>2:00pm</b></div>
+  </div>
+  <div>
+   <span class="eyebrow">Batch notifications</span>
+   <h3>Messages wait for <em>you,</em> not the other way round.</h3>
+   <p>Non-urgent messages from Slack, email and project tools are held during focus time and delivered together in one calm batch. Anything genuinely urgent still comes straight through.</p>
+   <ul class="chk"><li>Smart urgency detection</li><li>Batched delivery, on your schedule</li><li>Nothing lost, ever</li></ul>
+   <a class="btn" href="#pricing">Try it free with your team</a>
+  </div>
+ </div>
+
+ <div class="vp">
+  <div class="vis bars2">
+   <div class="lb"><span>Before Quietdesk</span><span>4 meetings, scattered</span></div>
+   <div class="strip"><i class="w1" style="flex:2"></i><i class="mm" style="flex:1"></i><i class="w1" style="flex:2"></i><i class="mm" style="flex:1"></i><i class="w1" style="flex:1"></i><i class="mm" style="flex:1"></i><i class="w1" style="flex:2"></i><i class="mm" style="flex:1"></i><i class="w1" style="flex:1"></i></div>
+   <div class="lb"><span>After Quietdesk</span><span>4 meetings, grouped</span></div>
+   <div class="strip"><i class="w1" style="flex:8;background:#9FB8DD"></i><i class="mm" style="flex:4"></i></div>
+   <div class="gain"><span>Longest focus stretch</span><b>3.5 hours</b></div>
+  </div>
+  <div>
+   <span class="eyebrow">Group meetings together</span>
+   <h3>All your meetings in one block, <em>not scattered</em> everywhere.</h3>
+   <p>Quietdesk suggests the best times for new meetings and moves existing ones together, so the day has one meeting window and long stretches of real work around it.</p>
+   <ul class="chk"><li>Smart meeting windows</li><li>Works across time zones</li><li>One-click reschedule suggestions</li></ul>
+   <a class="btn" href="#pricing">Get started free</a>
+  </div>
+ </div>
+</div></section>
+
+<!-- STATS -->
+<div class="stats"><div class="w">
+ <div><b>4.1 hrs</b><span>more deep work per person, per day</span></div>
+ <div><b>31%</b><span>average increase in team output</span></div>
+ <div><b>68%</b><span>fewer interruptions during focus time</span></div>
+ <div><b>3 min</b><span>to set up for your whole team</span></div>
+</div></div>
+
+<!-- HOW -->
+<section class="center" id="how"><div class="w">
+ <span class="eyebrow">How it works</span>
+ <h2>A quieter team in <em>three steps</em></h2>
+ <div class="steps">
+  <div class="step"><div class="n">1</div><h3>Connect your tools</h3><p>Link Slack and Google Calendar or Outlook with a couple of clicks. No IT ticket needed.</p><span class="t">Takes 3 minutes</span></div>
+  <div class="step"><div class="n">2</div><h3>Set your team rhythm</h3><p>Pick your focus hours and meeting window, or start with our recommended schedule.</p><span class="t">Takes 5 minutes</span></div>
+  <div class="step"><div class="n">3</div><h3>Get back to real work</h3><p>Quietdesk handles the rest in the background, and sends you a weekly focus report.</p><span class="t">Starts tomorrow morning</span></div>
+ </div>
+ <div class="cta-row"><a class="btn" href="#pricing">Get started free</a></div>
+</div></section>
+
+<!-- DIFF -->
+<section style="padding-top:0"><div class="w">
+ <div class="center"><span class="eyebrow">Why Quietdesk</span><h2>Built for how remote teams <em>actually</em> work</h2></div>
+ <div class="diff">
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg><h3>For the whole team</h3><p>Focus apps for individuals don't work if everyone else keeps pinging. Quietdesk works at team level.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0zM12 9v4M12 17h.01"/></svg><h3>Urgent still gets through</h3><p>Real emergencies always break through, so nobody has to worry about missing what matters.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><h3>Time zone aware</h3><p>Meeting windows and focus hours adapt for teams spread across continents.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><h3>Weekly focus reports</h3><p>See how much deep work your team got, and where the interruptions came from.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><h3>Private by design</h3><p>We never read message content, only metadata. No one's individual activity is ever tracked.</p></div>
+  <div class="d"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg><h3>Invisible when it works</h3><p>No new app to open every day. Quietdesk runs quietly inside the tools you already use.</p></div>
+ </div>
+</div></section>
+
+<!-- PRICING -->
+<section class="pricing center" id="pricing"><div class="w">
+ <span class="eyebrow">Pricing</span>
+ <h2>Less than a coffee a <em>month</em></h2>
+ <p class="lead">Start free with your team. Upgrade when you're ready to roll it out further.</p>
+ <div class="tiers">
+  <div class="tier"><b class="nm">Starter</b><div class="price">Free</div><span class="ds">For small teams up to 5 people.</span><ul><li>Focus blocks for everyone</li><li>Notification batching</li><li>Slack and Google Calendar</li><li>Weekly focus report</li></ul><a class="btn line" href="#">Get started free</a></div>
+  <div class="tier pro"><b class="nm">Team</b><div class="price">$6<small> / person / month</small></div><span class="ds">For growing remote teams. Billed annually.</span><ul><li>Everything in Starter</li><li>Smart meeting windows</li><li>Outlook, Linear, Jira and email</li><li>Team analytics and admin controls</li></ul><a class="btn" href="#">Start your 30-day free trial</a></div>
+ </div>
+ <div class="promise"><div class="seal">Our<br>promise</div><div><h3>5 more focus hours a week, or your money back.</h3><p>If your team doesn't gain at least 5 hours of deep work per person each week within 30 days, we'll refund you in full. No questions asked.</p></div></div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq"><div class="w">
+ <div class="center"><span class="eyebrow">FAQ</span><h2>Good <em>questions</em></h2></div>
+ <div class="faq">
+  <details open><summary>Will people miss urgent messages?</summary><p>No. Anything marked urgent, from a direct manager, or from a channel you choose always comes straight through. Everything else is delivered in a batch, usually within a couple of hours.</p></details>
+  <details><summary>Does Quietdesk read our messages?</summary><p>Never. We only look at metadata like the sender and channel to decide when to deliver a notification. Message content stays private.</p></details>
+  <details><summary>What if a client books a meeting during focus time?</summary><p>You choose. Quietdesk can suggest a better time, allow external meetings through, or ask the organiser to pick a slot in your meeting window.</p></details>
+  <details><summary>Does it work across time zones?</summary><p>Yes. Focus hours follow each person's local time, and meeting windows are calculated to overlap fairly across the whole team.</p></details>
+  <details><summary>How does the money-back promise work?</summary><p>Your weekly focus report tracks deep work hours from day one. If your team hasn't gained 5 hours per person each week after 30 days, email us and we'll refund you in full.</p></details>
+ </div>
+</div></section>
+
+<!-- FINAL -->
+<div class="final"><div class="w"><div class="box">
+ <h2>Tomorrow morning could be <em>quiet.</em></h2>
+ <p>Join 3,400+ remote teams doing their best work without the noise. It takes three minutes to set up.</p>
+ <div class="ctas" style="justify-content:center"><a class="btn" href="#pricing">Get started free</a><a class="btn line" href="#"><span class="play"></span>Watch the demo</a></div>
+ <div class="fud" style="justify-content:center"><span>Free for up to 5 people</span><span>No card needed</span><span>Money-back promise</span></div>
+</div></div></div>
+
+<footer><div class="w">
+ <a class="logo" href="#"><i></i>Quietdesk</a>
+ <div class="fl"><a href="#product">Product</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#">Privacy</a><a href="#">Contact</a></div>
+ <span>© 2026 Quietdesk</span>
+</div></footer>
+
+</body>
+</html>
